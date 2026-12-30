@@ -1,0 +1,4 @@
+// Small pictures of every town for the itinerary, taken by the game itself: node tools/thumbs.mjs [id ...]
+import { open } from './shot.mjs'; import { execSync } from 'node:child_process'; import { TOWNS } from '../src/city/towns.js';
+execSync('ENTRY=src/test_bake.js HTML=src/bake.html OUT=out/bake.html node tools/build.mjs -q', { stdio: 'inherit' }); const ids = process.argv.slice(2), L = TOWNS.map(t => t.id).filter(t => !ids.length || ids.includes(t));
+await Promise.all([0, 1, 2, 3].map(async w => { for (let i = w; i < L.length; i += 4) { const g = await open({ page: 'out/bake.html', query: `test=1&town=${L[i]}&ppm=3`, w: 420, h: 260, wait: 100000 }); await g.eval('(()=>{const w=300,z=C.lz;const h=w*260/420;show(Math.max(0,Math.min(C.W-w,z[0]-w/2)),Math.max(0,Math.min(C.H-h,z[1]-h/2)),w);})()'); await g.shot(`assets/thumbs/${L[i]}.jpg`); g.close(); } })); setTimeout(() => process.exit(0), 600);

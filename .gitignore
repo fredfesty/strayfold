@@ -1,0 +1,7 @@
+# baked models, rebuilt by tools/bake.mjs
+/assets/cache/
+# built by the deploy workflow
+/site/
+viewer.html
+stage.html
+out/
