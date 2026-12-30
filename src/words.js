@@ -45,6 +45,7 @@ export const ITEMS = { tea: ['Hot tea', 'Your breath is back'], smoke: ['Smoke',
 export const HINTS = {
   move: 'Walk close to the houses. The people inside will come out and join your line.',
   back: 'That is a good number. Follow the orange arrow back to the aircraft.',
+  map: 'Green dots on the map are people. Bigger dots, more people.',
   heat: 'Hold {heat} to look through the heat glass and see who is still indoors.',
   run: 'Hold {run} to run. It costs breath, and some things can hear it.',
   tight: 'Hold {tight} to huddle. The line closes up behind you, and flying things keep away.',

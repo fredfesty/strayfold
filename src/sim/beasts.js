@@ -18,7 +18,7 @@ function chaseGround(S, b, tx, ty, v, dt) { b.ft = (b.ft || 0) - dt; if (!b.f ||
 function goHome(S, b, v, dt) { // back to the round
   let k = 0, bd = 1e9; b.at.forEach((p, i) => { const d = hypot(p[0] - b.x, p[1] - b.y); if (d < bd) { bd = d; k = i; } }); if (b.far != null) { k = b.far; bd = hypot(b.at[k][0] - b.x, b.at[k][1] - b.y); } if (bd < 5) { b.far = null; b.i = k; b.st = 'roam'; b.f = null; return; } chaseGround(S, b, b.at[k][0], b.at[k][1], v, dt); }
 export function think(S, b, dt) {
-  const { K } = b, sp = S.M.speed * 1.62, sw = S.M.speed * 1.25, h = S.hero; b.t -= dt; b.T = (b.T || 0) + dt;
+  const { K } = b, sp = S.M.speed * 1.88, sw = S.M.speed * 1.25, h = S.hero; b.t -= dt; b.T = (b.T || 0) + dt;
   switch (b.k) {
     case 'stilt': { // strides over the roofs, looks down in a cone; keep a tall house between you
       const f = lure(S, b), p = f || look(S, b, K.see, K.fov, b.z); if (p) { if (b.st !== 'hunt') { b.st = 'hunt'; b.tell = .55; S.say('spot', { k: b.k, x: b.x, y: b.y }); } b.mem = 2.6; b.gx = p.x; b.gy = p.y; } if (b.st === 'hunt') { b.mem -= dt; b.tell -= dt; const dx = b.gx - b.x, dy = b.gy - b.y, d = hypot(dx, dy); turn(b, atan2(dy, dx), dt * 3); if (b.tell <= 0 && d > .8) { const s = K.chase * sp; b.sp = s; b.x += dx / d * s * dt; b.y += dy / d * s * dt; b.ph += s * dt; } else b.sp = 0; if (b.mem <= 0) { b.st = 'roam'; S.say('lostyou', { k: b.k, x: b.x, y: b.y }); } } else walk(S, b, K.v * sp, dt, 1.6); touch(S, b); break; }
